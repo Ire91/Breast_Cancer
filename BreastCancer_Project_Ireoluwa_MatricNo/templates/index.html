@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breast Cancer Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Breast Cancer Prediction System</h1>
+            <p>Enter the tumor features below to predict if it is Benign or Malignant.</p>
+        </header>
+
+        <div class="main-content">
+            <form action="{{ url_for('predict') }}" method="post">
+                <div class="form-group">
+                    <label for="radius_mean">Radius Mean</label>
+                    <input type="number" stepping="any" id="radius_mean" name="radius_mean" placeholder="e.g., 14.0"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="texture_mean">Texture Mean</label>
+                    <input type="number" step="any" id="texture_mean" name="texture_mean" placeholder="e.g., 20.5"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="perimeter_mean">Perimeter Mean</label>
+                    <input type="number" step="any" id="perimeter_mean" name="perimeter_mean" placeholder="e.g., 90.0"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="area_mean">Area Mean</label>
+                    <input type="number" step="any" id="area_mean" name="area_mean" placeholder="e.g., 600.0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="smoothness_mean">Smoothness Mean</label>
+                    <input type="number" step="any" id="smoothness_mean" name="smoothness_mean" placeholder="e.g., 0.09"
+                        required>
+                </div>
+
+                <button type="submit" class="btn">Predict</button>
+            </form>
+
+            {% if prediction_text %}
+            <div class="result">
+                <h2>{{ prediction_text }}</h2>
+            </div>
+            {% endif %}
+        </div>
+
+        <footer>
+            <p>Developed by BALOGUN IREOLUWA | Matric No: 22CG031840</p>
+        </footer>
+    </div>
+</body>
+
+</html>

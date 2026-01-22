@@ -1,0 +1,6 @@
+Name: BALOGUN IREOLUWA
+Matric Number: 22CG031840
+Machine Learning Algorithm Used: Logistic Regression
+Model persistence method used: Pickle
+Live URL of the hosted application: [DEPLOY_AND_INSERT_LINK_HERE]
+GitHub repository link: [INSERT_GITHUB_LINK_HERE]
